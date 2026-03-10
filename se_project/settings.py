@@ -127,7 +127,15 @@ SOCIALACCOUNT_PROVIDERS = {
     }
 }
 
+# Send user to profile page after login
 LOGIN_REDIRECT_URL = '/profile'
+
+# Redirect user correctly when logging out
+ACCOUNT_LOGOUT_ON_GET = True
+LOGOUT_REDIRECT_URL = "/accounts/google/login"
+
+# Send user to correct page when trying to access an authenticated page
+LOGIN_URL = "/accounts/google/login/"
 
 # Django allauth config
 SITE_ID = 1

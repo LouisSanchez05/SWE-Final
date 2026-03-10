@@ -16,10 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.shortcuts import redirect
+
+def login_redirect(request):
+    return redirect("/accounts/google/login/")
 
 urlpatterns = [
     path("", include("cio_app.urls")),
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
-
 ]

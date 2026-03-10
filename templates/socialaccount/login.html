@@ -1,0 +1,18 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>UVA CIO Clearinghouse</h1>
+    <h3>Login</h3>
+
+    <form method="post" action="{% provider_login_url 'google' %}">
+        {% csrf_token %}
+        <button type="submit">
+            Sign in with Google
+        </button>
+    </form>
+</body>
+</html>

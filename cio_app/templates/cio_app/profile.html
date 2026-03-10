@@ -1,4 +1,8 @@
 <!-- User Profile Page -->
+
+{% extends "base.html" %}
+{% block content %}
+
 <h1>Welcome {{ user.username }}!</h1>
 
 <p>Email: {{ user.email }}</p>
@@ -7,8 +11,9 @@
 {% if user.last_name %}
 <p>First name: {{ user.first_name }}</p>
 <p>Last name: {{ user.last_name }}</p>
-
 {% endif %}
 {% endif %}
 
-<a href="{% url 'account_logout' %}">Log out</a>
+<a href="{% url 'account_logout' %}">Log Out</a>
+
+{% endblock %}

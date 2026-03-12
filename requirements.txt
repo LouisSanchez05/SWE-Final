@@ -5,11 +5,16 @@ charset-normalizer==3.4.5
 cryptography==46.0.5
 Django==6.0.2
 django-allauth==65.15.0
+django-environ==0.13.0
+docopt==0.6.2
 gunicorn==25.1.0
 idna==3.11
 packaging==26.0
+pipreqs==0.4.13
+psycopg2-binary==2.9.11
 pycparser==3.0
 PyJWT==2.11.0
 requests==2.32.5
 sqlparse==0.5.5
 urllib3==2.6.3
+yarg==0.1.10

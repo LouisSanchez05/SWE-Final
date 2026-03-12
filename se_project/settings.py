@@ -91,9 +91,11 @@ WSGI_APPLICATION = 'se_project.wsgi.application'
 #         'PORT': '5432',
 #     }
 # }
+
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgres://postgres:admin@127.0.0.1:5432/setest'
+        conn_max_age=600,
+        ssl_require=True
     )
 }
 

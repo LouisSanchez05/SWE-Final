@@ -81,6 +81,7 @@ WSGI_APPLICATION = 'se_project.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# LOCALLY - Uncomment this block to have the db work
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'django.db.backends.postgresql_psycopg2',
@@ -92,6 +93,7 @@ WSGI_APPLICATION = 'se_project.wsgi.application'
 #     }
 # }
 
+# This is the db setting required to work with our Heroku deploy
 DATABASES = {
     'default': dj_database_url.config(
         conn_max_age=600,

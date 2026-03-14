@@ -1,6 +1,7 @@
 from django.http import HttpResponse
 from django.shortcuts import render
-from .models import Club
+from .models import Club,Officers
+
 
 from django.contrib.auth.decorators import login_required
 
@@ -16,6 +17,11 @@ def test(request):
 @login_required
 def profile(request):
     clubs = Club.objects.all()
-    return render(request, "cio_app/profile.html", {"user": request.user, "clubs" : clubs})
+    officer_roles = Officers.objects.filter(user=request.user) 
+    return render(request, "cio_app/profile.html", {
+        "user": request.user,
+        "clubs": clubs,
+        "officer_roles": officer_roles,
+    })
 
 

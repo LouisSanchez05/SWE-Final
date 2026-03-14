@@ -15,5 +15,10 @@ class Club(models.Model):
     name = models.CharField(max_length=200)
     pub_date = models.DateTimeField("date published")
 
+class Officers(models.Model):
+    club = models.ForeignKey(Club, on_delete=models.CASCADE)
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    position = models.CharField(max_length=100)
+
 # def __str__(self):
 #     return self.name

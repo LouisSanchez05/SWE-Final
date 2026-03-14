@@ -16,7 +16,15 @@
 
 <a href="{% url 'account_logout' %}">Log Out</a>
 
+<h2> My Officer Roles   </h2>
 
+{% if officer_roles %}
+    {% for role in officer_roles %}
+        <h5>{{ role.position }} at {{ role.club.name }}</h5>
+    {% endfor %}
+{% else %}
+    <p>You are not currently an officer of any clubs.</p>
+{% endif %}
 <h1>All Clubs</h1>
 
 {% if clubs %}

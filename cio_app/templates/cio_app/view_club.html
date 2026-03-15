@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1> {{ club.name }} </h1>
+
+<p>Posted: {{ club.pub_date }}</p>
+<p>Description: {{ club.description }}</p>
+
+<a href="{% url 'club_list' %}">Back to Club List</a>
+
+{% endblock %}

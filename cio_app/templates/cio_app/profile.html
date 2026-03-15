@@ -20,11 +20,12 @@
 
 {% if officer_roles %}
     {% for role in officer_roles %}
-        <h5>{{ role.position }} at {{ role.club.name }}</h5>
+        <h5>{{ role.position }} at {{ role.club.name }} - <a href="{% url 'edit_club' role.club.id %}">Edit</a></h5>
     {% endfor %}
 {% else %}
     <p>You are not currently an officer of any clubs.</p>
 {% endif %}
+<a href="{% url 'create_club' %}">Create New Club</a>
 <h2>Club Listings</h2>
 
 <p>Click below to view all registered clubs.</p>

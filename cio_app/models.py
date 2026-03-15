@@ -13,7 +13,8 @@ class CustomUser(AbstractUser):
 
 class Club(models.Model):
     name = models.CharField(max_length=200)
-    pub_date = models.DateTimeField("date published")
+    pub_date = models.DateTimeField("date published", auto_now_add=True)
+    description = models.TextField(max_length=1000)
 
 class Officers(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)

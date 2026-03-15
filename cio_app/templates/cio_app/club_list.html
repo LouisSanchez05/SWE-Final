@@ -5,7 +5,7 @@
 
 {% if clubs %}
     {% for club in clubs %}
-        <h5>{{ club.name }}</h5>
+        <h5><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h5>
         <p>Posted: {{ club.pub_date }}</p>
     {% endfor %}
 {% else %}

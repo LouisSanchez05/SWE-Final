@@ -8,6 +8,11 @@ from django.contrib.auth.decorators import login_required
 # Return list of clubs in database
 # def club_list(request):
     # return render(request, "cio_app/club_list.html", {"clubs": clubs})
+# Return list of clubs in database
+@login_required
+def club_list(request):
+    clubs = Club.objects.all()
+    return render(request, "cio_app/club_list.html", {"clubs": clubs})
 
 # Render a test page
 def test(request):

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>All Clubs</h1>
+
+{% if clubs %}
+    {% for club in clubs %}
+        <h5>{{ club.name }}</h5>
+        <p>Posted: {{ club.pub_date }}</p>
+    {% endfor %}
+{% else %}
+    <p>No clubs are currently listed.</p>
+{% endif %}
+
+<a href="{% url 'profile' %}">Back to Profile</a>
+
+{% endblock %}

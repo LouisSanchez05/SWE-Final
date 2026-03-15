@@ -25,19 +25,11 @@
 {% else %}
     <p>You are not currently an officer of any clubs.</p>
 {% endif %}
-<h1>All Clubs</h1>
+<h2>Club Listings</h2>
 
-{% if clubs %}
-    {% for club in clubs %}
-        <h5>{{ club.name }}</h5>
-        <p>Posted: {{ club.pub_date }}</p>
-    {% endfor %}
-{% else %}
-    <p>No clubs are currently listed.</p>
-{% endif %}
+<p>Click below to view all registered clubs.</p>
 
-
+<a href="{% url 'club_list' %}">View All Clubs</a>
 {% endblock %}
-
 
 

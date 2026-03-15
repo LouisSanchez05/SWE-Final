@@ -16,7 +16,9 @@
 
 <a href="{% url 'account_logout' %}">Log Out</a>
 
-<h2> My Officer Roles   </h2>
+<br/><br/><br/>
+
+<h3> My Officer Roles   </h3>
 
 {% if officer_roles %}
     {% for role in officer_roles %}
@@ -26,6 +28,8 @@
     <p>You are not currently an officer of any clubs.</p>
 {% endif %}
 <a href="{% url 'create_club' %}">Create New Club</a>
+
+<br/><br/><br/>
 <h2>Club Listings</h2>
 
 <p>Click below to view all registered clubs.</p>

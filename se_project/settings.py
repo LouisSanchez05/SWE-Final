@@ -17,10 +17,42 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Image storage AWS settings
+# Use S3 if this is a Heroku deploy
+USE_S3 = os.getenv("USE_S3") == "TRUE"
+print("DEBUG: USE_S3 =", USE_S3)
+
+if USE_S3:
+    AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
+    AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
+    AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME")
+    AWS_S3_REGION_NAME = os.getenv("AWS_S3_REGION_NAME", "us-east-1")
+    AWS_S3_SIGNATURE_VERSION = "s3v4"
+
+    AWS_DEFAULT_ACL = None
+    AWS_S3_FILE_OVERWRITE = False
+    AWS_QUERYSTRING_AUTH = False
+
+    AWS_LOCATION = "media"
+    AWS_S3_ADDRESSING_STYLE = "virtual"
+
+    # Django storage classes
+    DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+    print("DEBUG: DEFAULT_FILE_STORAGE =", DEFAULT_FILE_STORAGE)
+
+    # Media URL served from S3
+    AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com"
+    MEDIA_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/"
+
+else:
+    # Local dev version
+    print("DEBUG: Using local media storage")
+    MEDIA_URL = "/media/"
+    MEDIA_ROOT = BASE_DIR / "media"
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
-
+    
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-w99v+2td2ldfq*3$2a6m^#icryq)9_)km^^!(mou_4bp851rz*'
 
@@ -112,39 +144,6 @@ else:
             ssl_require=True
         )
     }
-
-# Image storage AWS settings
-# Use S3 if this is a Heroku deploy
-USE_S3 = os.getenv("USE_S3") == "TRUE"
-print("DEBUG: USE_S3 =", USE_S3)
-
-if USE_S3:
-    AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
-    AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
-    AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME")
-    AWS_S3_REGION_NAME = os.getenv("AWS_S3_REGION_NAME", "us-east-1")
-    AWS_S3_SIGNATURE_VERSION = "s3v4"
-
-    AWS_DEFAULT_ACL = None
-    AWS_S3_FILE_OVERWRITE = False
-    AWS_QUERYSTRING_AUTH = False
-
-    AWS_LOCATION = "media"
-    AWS_S3_ADDRESSING_STYLE = "virtual"
-
-    # Django storage classes
-    DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
-    print("DEBUG: DEFAULT_FILE_STORAGE =", DEFAULT_FILE_STORAGE)
-
-    # Media URL served from S3
-    AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com"
-    MEDIA_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/"
-
-else:
-    # Local dev version
-    print("DEBUG: Using local media storage")
-    MEDIA_URL = "/media/"
-    MEDIA_ROOT = BASE_DIR / "media"
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators

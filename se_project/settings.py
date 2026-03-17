@@ -84,34 +84,34 @@ WSGI_APPLICATION = 'se_project.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 # LOCALLY - Uncomment this block to have the db work
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'setest', 
-        'USER': 'postgres',
-        'PASSWORD': 'admin',
-        'HOST': '127.0.0.1', 
-        'PORT': '5432',
-    }
-}
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
+#         'NAME': 'setest', 
+#         'USER': 'postgres',
+#         'PASSWORD': 'admin',
+#         'HOST': '127.0.0.1', 
+#         'PORT': '5432',
+#     }
+# }
 
 # This is the db setting required to work with our Heroku deploy
-# DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# if DATABASE_URL and DATABASE_URL.startswith("sqlite"):
-#     DATABASES = {
-#         'default': dj_database_url.config(
-#             conn_max_age=600,
-#             ssl_require=False
-#         )
-#     }
-# else:
-#     DATABASES = {
-#         'default': dj_database_url.config(
-#             conn_max_age=600,
-#             ssl_require=True
-#         )
-#     }
+if DATABASE_URL and DATABASE_URL.startswith("sqlite"):
+    DATABASES = {
+        'default': dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=False
+        )
+    }
+else:
+    DATABASES = {
+        'default': dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=True
+        )
+    }
 
 # Image storage AWS settings
 # Use S3 if this is a Heroku deploy

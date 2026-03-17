@@ -3,7 +3,8 @@
 
 <h1>Create Club</h1>
 
-<form method="POST">
+<!-- Adding encryption to make compatible with S3 image storage -->
+<form method="POST" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Create Club</button>

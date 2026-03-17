@@ -6,7 +6,7 @@ class ClubForm(forms.ModelForm):
 
     class Meta:
         model = Club
-        fields = ['name', 'description']
+        fields = ['name', 'description', 'club_image']
 
     def save(self, commit=True):
         club = super().save(commit=False)
@@ -18,4 +18,4 @@ class ClubForm(forms.ModelForm):
 class EditClubForm(forms.ModelForm):
     class Meta:
         model = Club
-        fields = ['name', 'description']
+        fields = ['name', 'description', 'club_image']

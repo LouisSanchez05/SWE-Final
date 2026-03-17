@@ -19,7 +19,8 @@ def club_list(request):
 @login_required
 def create_club(request):
     if request.method == "POST":
-        form = ClubForm(request.POST)
+        # adding files for image storage
+        form = ClubForm(request.POST, request.FILES)
 
         if form.is_valid():
             club = form.save(commit=False)
@@ -31,7 +32,7 @@ def create_club(request):
 
             return redirect("club_list")
     else:
-        form = EditClubForm()
+        form = ClubForm() #changed to ClubForm
 
     return render(request, "cio_app/create_club.html", {"form": form})
 
@@ -43,7 +44,7 @@ def edit_club(request, club_id):
         raise PermissionError("You do not have permission to edit this club.")
 
     if request.method == "POST":
-        form = EditClubForm(request.POST, instance=club)
+        form = EditClubForm(request.POST, request.FILES, instance=club)
         if form.is_valid():
             form.save()
             return redirect("club_list")

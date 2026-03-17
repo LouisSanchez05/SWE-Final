@@ -134,7 +134,9 @@ if USE_S3:
     print("DEBUG: DEFAULT_FILE_STORAGE =", DEFAULT_FILE_STORAGE)
 
     # Media URL served from S3
-    MEDIA_URL = f"https://{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com/"
+    AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com"
+    MEDIA_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/"
+
 else:
     # Local dev version
     print("DEBUG: Using local media storage")

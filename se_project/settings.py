@@ -116,6 +116,7 @@ else:
 # Image storage AWS settings
 # Use S3 if this is a Heroku deploy
 USE_S3 = os.getenv("USE_S3") == "TRUE"
+print("DEBUG: USE_S3 =", USE_S3)
 
 if USE_S3:
     AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
@@ -130,11 +131,13 @@ if USE_S3:
 
     # Django storage classes
     DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+    print("DEBUG: DEFAULT_FILE_STORAGE =", DEFAULT_FILE_STORAGE)
 
     # Media URL served from S3
     MEDIA_URL = f"https://{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com/"
 else:
     # Local dev version
+    print("DEBUG: Using local media storage")
     MEDIA_URL = "/media/"
     MEDIA_ROOT = BASE_DIR / "media"
 

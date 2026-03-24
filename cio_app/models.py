@@ -16,6 +16,8 @@ class Club(models.Model):
     pub_date = models.DateTimeField("date published", auto_now_add=True)
     description = models.TextField(max_length=1000)
     club_image = models.ImageField(upload_to="club_images/", blank=True, null=True)
+    # club_image = models.ImageField(upload_to="club_images/", blank=True, null=True)
+
 
 class Officers(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)

@@ -7,7 +7,10 @@
 <p>Description: {{ club.description }}</p>
 
 {% if club.club_image %}
+    <!-- <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;"> -->
+    
     <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;">
+
 {% endif %}
 
 <br/><br/>

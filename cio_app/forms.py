@@ -8,12 +8,12 @@ class ClubForm(forms.ModelForm):
         model = Club
         fields = ['name', 'description', 'club_image']
 
-    def save(self, commit=True):
-        club = super().save(commit=False)
-        if commit:
-            club.save()
+    # def save(self, commit=True):
+    #     club = super().save(commit=False)
+    #     if commit:
+    #         club.save()
 
-        return club
+    #     return club
     
 class EditClubForm(forms.ModelForm):
     class Meta:

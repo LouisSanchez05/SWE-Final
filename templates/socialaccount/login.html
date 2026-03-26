@@ -9,7 +9,8 @@
     <title>Login</title>
 </head>
 <body>
-    <h1>UVA CIO Clearinghouse</h1>
+    <!-- Navigation Bar -->
+    {% include "navbar.html" %}
     <h3>Login</h3>
 
     <form method="post" action="{% provider_login_url 'google' %}">

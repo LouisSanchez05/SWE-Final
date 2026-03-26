@@ -1,0 +1,30 @@
+<!-- User Profile Page -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Navigation Bar -->
+{% include "navbar.html" %}
+
+<h1>Welcome {{ user.username }}!</h1>
+
+<p>Email: {{ user.email }}</p>
+
+{% if user.first_name %}
+{% if user.last_name %}
+<p>First name: {{ user.first_name }}</p>
+<p>Last name: {{ user.last_name }}</p>
+{% endif %}
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Changes</button>
+</form>
+
+<a href="{% url 'profile' %}">Back to Profile</a>
+
+{% endblock %}
+
+

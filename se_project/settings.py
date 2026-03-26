@@ -186,7 +186,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 # Send user to profile page after login
-LOGIN_REDIRECT_URL = '/profile'
+LOGIN_REDIRECT_URL = '/profile/'
 
 # Redirect user correctly when logging out
 ACCOUNT_LOGOUT_ON_GET = True

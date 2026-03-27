@@ -1,21 +1,19 @@
 from django.http import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
-from .models import Club,Officers
-from .forms import ClubForm, EditClubForm
+from .models import Club,Officers,CustomUser
+from .forms import ClubForm, EditClubForm, EditProfileForm
 
 
 from django.contrib.auth.decorators import login_required
 
-# Return list of clubs in database
-# def club_list(request):
-    # return render(request, "cio_app/club_list.html", {"clubs": clubs})
-# Return list of clubs in database
+# View Club List
 @login_required
 def club_list(request):
     clubs = Club.objects.all()
     return render(request, "cio_app/club_list.html", {"clubs": clubs})
 
+# Create Club Page
 @login_required
 def create_club(request):
     if request.method == "POST":
@@ -36,6 +34,7 @@ def create_club(request):
 
     return render(request, "cio_app/create_club.html", {"form": form})
 
+# Edit Club Page
 @login_required
 def edit_club(request, club_id):
     club = get_object_or_404(Club, id=club_id)
@@ -53,17 +52,14 @@ def edit_club(request, club_id):
 
     return render(request, "cio_app/edit_club.html", {"form": form, "club": club})
 
+# View One Club Page
 @login_required
 def view_club(request, club_id):
     club = get_object_or_404(Club, id=club_id)
     
     return render(request, "cio_app/view_club.html", {"club": club})
 
-# Render a test page
-def test(request):
-    return render(request, "test.html")
-
-# Home profile page after a user logs in
+# User Profile Page
 @login_required
 def profile(request):
     clubs = Club.objects.all()
@@ -73,5 +69,24 @@ def profile(request):
         "clubs": clubs,
         "officer_roles": officer_roles,
     })
+
+# Edit User Profile Page
+@login_required
+def edit_profile(request):
+    user = request.user # Always show the edit page associated with the requesting user
+
+    if request.method == "POST":
+        form = EditProfileForm(request.POST, request.FILES, instance=user)
+        if form.is_valid():
+            form.save()
+            return redirect("profile")
+    else:
+        form = EditProfileForm(instance=user)
+
+    return render(request, "cio_app/edit_profile.html", {"form": form})
+
+# Render a test page
+def test(request):
+    return render(request, "test.html")
 
 

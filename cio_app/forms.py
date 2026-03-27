@@ -1,5 +1,5 @@
 from django import forms
-from .models import Club, Officers
+from .models import Club, Officers, CustomUser
 
 class ClubForm(forms.ModelForm):
     officer_position = forms.CharField(max_length=100, required=True, label="Officer Position")
@@ -19,3 +19,9 @@ class EditClubForm(forms.ModelForm):
     class Meta:
         model = Club
         fields = ['name', 'description', 'club_image']
+
+# Form for editing a user's profile
+class EditProfileForm(forms.ModelForm):
+    class Meta:
+        model = CustomUser
+        fields = ['user_image']

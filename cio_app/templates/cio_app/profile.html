@@ -3,7 +3,22 @@
 {% extends "base.html" %}
 {% block content %}
 
+<!-- Navigation Bar -->
+{% include "navbar.html" %}
+
+{% if user.user_image %}    
+    <img src="{{ user.user_image.url }}" alt="User Profile Image" style="max-width:100px; height:auto;">
+{% endif %}
+
 <h1>Welcome {{ user.username }}!</h1>
+
+{% if user.user_image %}    
+    <a href="{% url 'edit_profile' %}">Edit Profile Picture</a>
+{% else %}
+    <a href="{% url 'edit_profile' %}">Add Profile Picture</a>
+{% endif %}
+<br/><br/>
+
 
 <p>Email: {{ user.email }}</p>
 
@@ -35,6 +50,8 @@
 <p>Click below to view all registered clubs.</p>
 
 <a href="{% url 'club_list' %}">View All Clubs</a>
+
+<br/><br/>
 {% endblock %}
 
 

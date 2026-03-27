@@ -1,0 +1,14 @@
+<nav class="navbar navbar-light bg-light mb-4 px-3">
+    <span class="navbar-brand mb-0 h1">UVA Clubs</span>
+    <ul class="nav">
+      <li class="nav-item">
+        <a class="nav-link {% if request.path == '/profile/' %}text-muted{% endif %}" href="{% url 'profile' %}">My Profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.path == '/clubs/' %}text-muted{% endif %}" href="{% url 'club_list' %}">View Clubs</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.path == '/accounts/google/login/' %}text-muted{% endif %}" href="{% url 'account_logout' %}">Logout</a>
+      </li>
+    </ul>
+  </nav>

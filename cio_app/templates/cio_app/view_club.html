@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% block content %}
 
+<!-- Navigation Bar -->
+{% include "navbar.html" %}
+
 <h1> {{ club.name }} </h1>
 
 <p>Posted: {{ club.pub_date }}</p>
 <p>Description: {{ club.description }}</p>
 
-{% if club.club_image %}
-    <!-- <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;"> -->
-    
+{% if club.club_image %}    
     <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;">
-
 {% endif %}
 
 <br/><br/>

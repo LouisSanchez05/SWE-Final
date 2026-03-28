@@ -4,16 +4,36 @@
 <!-- Navigation Bar -->
 {% include "navbar.html" %}
 
-<h1> {{ club.name }} </h1>
+<h1>{{ club.name }}</h1>
 
 <p>Posted: {{ club.pub_date }}</p>
 <p>Description: {{ club.description }}</p>
 
-{% if club.club_image %}    
+{% if club.club_image %}
     <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;">
 {% endif %}
 
-<br/><br/>
+<br><br>
+
+{% if is_officer %}
+    <a href="{% url 'edit_club' club.id %}">Edit Club</a>
+    <br><br>
+    <a href="{% url 'manage_application_settings' club.id %}">Manage Applications</a>
+    <br><br>
+    <a href="{% url 'view_club_applications' club.id %}">View Submitted Applications</a>
+    <br><br>
+{% else %}
+    {% if club.applications_enabled %}
+        {% if has_applied %}
+            <p>You have already applied to this club.</p>
+        {% else %}
+            <a href="{% url 'apply_to_club' club.id %}">Apply to Club</a>
+            <br><br>
+        {% endif %}
+    {% else %}
+        <p>Applications are currently closed.</p>
+    {% endif %}
+{% endif %}
 
 <a href="{% url 'club_list' %}">Back to Club List</a>
 

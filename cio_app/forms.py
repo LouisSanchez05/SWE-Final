@@ -1,5 +1,5 @@
 from django import forms
-from .models import Club, Officers, CustomUser
+from .models import Club, Officers, CustomUser, ApplicationQuestion
 
 class ClubForm(forms.ModelForm):
     officer_position = forms.CharField(max_length=100, required=True, label="Officer Position")
@@ -25,3 +25,14 @@ class EditProfileForm(forms.ModelForm):
     class Meta:
         model = CustomUser
         fields = ['user_image']
+
+class ApplicationSettingsForm(forms.ModelForm):
+    class Meta:
+        model = Club
+        fields = ['applications_enabled']
+
+
+class ApplicationQuestionForm(forms.ModelForm):
+    class Meta:
+        model = ApplicationQuestion
+        fields = ['question_text', 'required', 'order']

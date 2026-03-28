@@ -135,19 +135,20 @@ WSGI_APPLICATION = 'se_project.wsgi.application'
 # This is the db setting required to work with our Heroku deploy
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-if DATABASE_URL and DATABASE_URL.startswith("sqlite"):
+if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.config(
+            default=DATABASE_URL,
             conn_max_age=600,
-            ssl_require=False
+            ssl_require=not DATABASE_URL.startswith("sqlite")
         )
     }
 else:
     DATABASES = {
-        'default': dj_database_url.config(
-            conn_max_age=600,
-            ssl_require=True
-        )
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
 
 # Password validation

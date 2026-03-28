@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% include "navbar.html" %}
+
+<h1>Apply to {{ club.name }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if questions %}
+        {% for question in questions %}
+            <div style="margin-bottom: 20px;">
+                <label for="question_{{ question.id }}"><strong>{{ question.question_text }}</strong></label><br>
+                <textarea name="question_{{ question.id }}" id="question_{{ question.id }}" rows="4" cols="60"></textarea>
+                {% if question.required %}
+                    <p><small>This question is required.</small></p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>This club has no custom application questions. Click submit to apply.</p>
+    {% endif %}
+
+    <button type="submit">Submit Application</button>
+</form>
+
+<br>
+<a href="{% url 'view_club' club.id %}">Back to Club Page</a>
+
+{% endblock %}

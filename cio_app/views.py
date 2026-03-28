@@ -1,8 +1,8 @@
 from django.http import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
-from .models import Club,Officers,CustomUser
-from .forms import ClubForm, EditClubForm, EditProfileForm
+from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer
+from .forms import ClubForm, EditClubForm, EditProfileForm, ApplicationSettingsForm, ApplicationQuestionForm
 
 
 from django.contrib.auth.decorators import login_required
@@ -56,8 +56,14 @@ def edit_club(request, club_id):
 @login_required
 def view_club(request, club_id):
     club = get_object_or_404(Club, id=club_id)
-    
-    return render(request, "cio_app/view_club.html", {"club": club})
+    is_officer = Officers.objects.filter(club=club, user=request.user).exists()
+    has_applied = Application.objects.filter(club=club, applicant=request.user).exists()
+
+    return render(request, "cio_app/view_club.html", {
+        "club": club,
+        "is_officer": is_officer,
+        "has_applied": has_applied,
+    })
 
 # User Profile Page
 @login_required
@@ -89,8 +95,6 @@ def edit_profile(request):
 def test(request):
     return render(request, "test.html")
 
-
-
 # View club list
 @login_required
 def club_list(request):
@@ -105,4 +109,111 @@ def club_list(request):
         "clubs": clubs,
         "query": query
     })
+
+@login_required
+def apply_to_club(request, club_id):
+    club = get_object_or_404(Club, id=club_id)
+
+    if not club.applications_enabled:
+        return HttpResponse("Applications are not enabled for this club.")
+
+    if Officers.objects.filter(club=club, user=request.user).exists():
+        return HttpResponse("Officers cannot apply to their own club.")
+
+    if Application.objects.filter(club=club, applicant=request.user).exists():
+        return HttpResponse("You have already applied to this club.")
+
+    questions = club.application_questions.all()
+
+    if request.method == "POST":
+        application = Application.objects.create(
+            club=club,
+            applicant=request.user
+        )
+
+        for question in questions:
+            answer_text = request.POST.get(f"question_{question.id}", "").strip()
+
+            if question.required and not answer_text:
+                application.delete()
+                return HttpResponse(f"Question '{question.question_text}' is required.")
+
+            ApplicationAnswer.objects.create(
+                application=application,
+                question=question,
+                answer_text=answer_text
+            )
+
+        return redirect("view_club", club_id=club.id)
+
+    return render(request, "cio_app/apply_to_club.html", {
+        "club": club,
+        "questions": questions,
+    })
+
+
+@login_required
+def manage_application_settings(request, club_id):
+    club = get_object_or_404(Club, id=club_id)
+
+    if not Officers.objects.filter(club=club, user=request.user).exists():
+        return HttpResponse("You do not have permission to manage applications for this club.")
+
+    if request.method == "POST":
+        settings_form = ApplicationSettingsForm(request.POST, instance=club)
+        question_form = ApplicationQuestionForm(request.POST)
+
+        if "save_settings" in request.POST and settings_form.is_valid():
+            settings_form.save()
+            return redirect("manage_application_settings", club_id=club.id)
+
+        if "add_question" in request.POST and question_form.is_valid():
+            question = question_form.save(commit=False)
+            question.club = club
+            question.save()
+            return redirect("manage_application_settings", club_id=club.id)
+
+    else:
+        settings_form = ApplicationSettingsForm(instance=club)
+        question_form = ApplicationQuestionForm()
+
+    questions = club.application_questions.all()
+
+    return render(request, "cio_app/manage_application_settings.html", {
+        "club": club,
+        "settings_form": settings_form,
+        "question_form": question_form,
+        "questions": questions,
+    })
+
+
+@login_required
+def view_club_applications(request, club_id):
+    club = get_object_or_404(Club, id=club_id)
+
+    if not Officers.objects.filter(club=club, user=request.user).exists():
+        return HttpResponse("You do not have permission to view applications for this club.")
+
+    applications = club.applications.all().order_by("-submitted_at")
+
+    return render(request, "cio_app/club_applications.html", {
+        "club": club,
+        "applications": applications,
+    })
+
+
+@login_required
+def update_application_status(request, application_id, status):
+    application = get_object_or_404(Application, id=application_id)
+
+    if not Officers.objects.filter(club=application.club, user=request.user).exists():
+        return HttpResponse("You do not have permission to update this application.")
+
+    if status not in ["approved", "rejected", "pending"]:
+        return HttpResponse("Invalid status.")
+
+    application.status = status
+    application.save()
+
+    return redirect("view_club_applications", club_id=application.club.id)
 

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% include "navbar.html" %}
+
+<h1>Manage Applications for {{ club.name }}</h1>
+
+<h2>Application Settings</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ settings_form.as_p }}
+    <button type="submit" name="save_settings">Save Settings</button>
+</form>
+
+<hr>
+
+<h2>Add Application Question</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ question_form.as_p }}
+    <button type="submit" name="add_question">Add Question</button>
+</form>
+
+<hr>
+
+<h2>Current Questions</h2>
+{% if questions %}
+    <ul>
+        {% for question in questions %}
+            <li>
+                <strong>{{ question.order }}.</strong> {{ question.question_text }}
+                {% if question.required %}
+                    (Required)
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No application questions have been added yet.</p>
+{% endif %}
+
+<br>
+<a href="{% url 'view_club' club.id %}">Back to Club Page</a>
+
+{% endblock %}

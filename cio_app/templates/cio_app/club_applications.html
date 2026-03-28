@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% include "navbar.html" %}
+
+<h1>Applications for {{ club.name }}</h1>
+
+{% if applications %}
+    {% for application in applications %}
+        <div style="border:1px solid #ccc; padding:15px; margin-bottom:20px;">
+            <p><strong>Applicant:</strong> {{ application.applicant.username }}</p>
+            <p><strong>Status:</strong> {{ application.status }}</p>
+            <p><strong>Submitted:</strong> {{ application.submitted_at }}</p>
+
+            <h3>Responses</h3>
+            {% for answer in application.answers.all %}
+                <div style="margin-bottom: 10px;">
+                    <p><strong>{{ answer.question.question_text }}</strong></p>
+                    <p>{{ answer.answer_text }}</p>
+                </div>
+            {% empty %}
+                <p>No responses submitted.</p>
+            {% endfor %}
+
+            <p>
+                <a href="{% url 'update_application_status' application.id 'approved' %}">Approve</a> |
+                <a href="{% url 'update_application_status' application.id 'rejected' %}">Reject</a> |
+                <a href="{% url 'update_application_status' application.id 'pending' %}">Mark Pending</a>
+            </p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No applications have been submitted yet.</p>
+{% endif %}
+
+<br>
+<a href="{% url 'view_club' club.id %}">Back to Club Page</a>
+
+{% endblock %}

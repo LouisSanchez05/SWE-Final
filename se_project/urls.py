@@ -16,6 +16,8 @@ def login_redirect(request):
 
 
 urlpatterns = [
+        path("", login_redirect, name="home"),
+
     path("", include("cio_app.urls")),
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),

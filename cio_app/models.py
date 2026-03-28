@@ -6,7 +6,6 @@ from django.contrib.auth.models import AbstractUser
 class CustomUser(AbstractUser):
     username = models.CharField(max_length=100)
     email = models.EmailField(max_length=100, unique=True)
-    password = models.CharField(max_length=100)
     user_image = models.ImageField(upload_to="user_images/", blank=True, null=True)
 
     USERNAME_FIELD = 'email'
@@ -17,11 +16,55 @@ class Club(models.Model):
     pub_date = models.DateTimeField("date published", auto_now_add=True)
     description = models.TextField(max_length=1000)
     club_image = models.ImageField(upload_to="club_images/", blank=True, null=True)
+    #added for apps
+    applications_enabled = models.BooleanField(default=False)
+
 
 class Officers(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
     position = models.CharField(max_length=100)
+    class Meta:
+        unique_together = ('club', 'user')
+class Application(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('approved', 'Approved'),
+        ('rejected', 'Rejected'),
+    ]
+
+    club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name='applications')
+    applicant = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='applications')
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+
+    class Meta:
+        unique_together = ('club', 'applicant')
+
+    def __str__(self):
+        return f"{self.applicant.username} -> {self.club.name} ({self.status})"
+
+
+class ApplicationQuestion(models.Model):
+    club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name='application_questions')
+    question_text = models.CharField(max_length=255)
+    required = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return f"{self.club.name}: {self.question_text}"
+
+
+class ApplicationAnswer(models.Model):
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name='answers')
+    question = models.ForeignKey(ApplicationQuestion, on_delete=models.CASCADE, related_name='answers')
+    answer_text = models.TextField()
+
+    def __str__(self):
+        return f"Answer by {self.application.applicant.username} for {self.question.question_text}"
 
 # def __str__(self):
 #     return self.name

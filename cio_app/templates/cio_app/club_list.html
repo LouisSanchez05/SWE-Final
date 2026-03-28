@@ -6,6 +6,11 @@
 
 <h1>All Clubs</h1>
 
+<form method="GET" style="margin-bottom: 20px;">
+    <input type="text" name="q" placeholder="Search clubs..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
 {% if clubs %}
     {% for club in clubs %}
         <h5><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h5>

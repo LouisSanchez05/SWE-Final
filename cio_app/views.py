@@ -90,3 +90,19 @@ def test(request):
     return render(request, "test.html")
 
 
+
+# View club list
+@login_required
+def club_list(request):
+    query = request.GET.get("q")
+
+    if query:
+        clubs = Club.objects.filter(name__icontains=query) | Club.objects.filter(description__icontains=query)
+    else:
+        clubs = Club.objects.all()
+
+    return render(request, "cio_app/club_list.html", {
+        "clubs": clubs,
+        "query": query
+    })
+

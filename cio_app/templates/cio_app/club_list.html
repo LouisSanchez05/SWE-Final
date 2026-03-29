@@ -8,6 +8,16 @@
 
 <form method="GET" style="margin-bottom: 20px;">
     <input type="text" name="q" placeholder="Search clubs..." value="{{ query }}">
+    
+    <select name="tag">
+        <option value="">All Tags</option>
+        {% for tag in tags %}
+            <option value="{{ tag.id }}" {% if selected_tag == tag.id|stringformat:"s" %}selected{% endif %}>
+                {{ tag.name }}
+            </option>
+        {% endfor %}
+    </select>
+
     <button type="submit">Search</button>
 </form>
 
@@ -15,6 +25,14 @@
     {% for club in clubs %}
         <h5><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h5>
         <p>Posted: {{ club.pub_date }}</p>
+        <p>
+            Tags:
+            {% for tag in club.tags.all %}
+                {{ tag.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                No tags
+            {% endfor %}
+        </p>
     {% endfor %}
 {% else %}
     <p>No clubs are currently listed.</p>

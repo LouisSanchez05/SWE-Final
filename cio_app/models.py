@@ -11,6 +11,12 @@ class CustomUser(AbstractUser):
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
 
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+
+    def __str__(self):
+        return self.name
+
 class Club(models.Model):
     name = models.CharField(max_length=200)
     pub_date = models.DateTimeField("date published", auto_now_add=True)
@@ -18,7 +24,7 @@ class Club(models.Model):
     club_image = models.ImageField(upload_to="club_images/", blank=True, null=True)
     #added for apps
     applications_enabled = models.BooleanField(default=False)
-
+    tags = models.ManyToManyField('Tag', blank=True, related_name='clubs')
 
 class Officers(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)

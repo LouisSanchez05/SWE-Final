@@ -1,7 +1,8 @@
 from django.http import HttpResponse
+from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
-from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer
+from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer, Tag
 from .forms import ClubForm, EditClubForm, EditProfileForm, ApplicationSettingsForm, ApplicationQuestionForm
 
 
@@ -24,6 +25,7 @@ def create_club(request):
             club = form.save(commit=False)
             club.pub_date = timezone.now()
             club.save()
+            form.save_m2m()
 
             officer_position = form.cleaned_data['officer_position']
             Officers.objects.create(club=club, user=request.user, position=officer_position)
@@ -99,15 +101,24 @@ def test(request):
 @login_required
 def club_list(request):
     query = request.GET.get("q")
-
+    selected_tag = request.GET.get("tag")
+    
+    clubs = Club.objects.all()
+    tags = Tag.objects.all()
+    
     if query:
-        clubs = Club.objects.filter(name__icontains=query) | Club.objects.filter(description__icontains=query)
-    else:
-        clubs = Club.objects.all()
+        clubs = clubs.filter(
+            Q(name__icontains=query) | Q(description__icontains=query)
+        )
+
+    if selected_tag:
+        clubs = clubs.filter(tags__id=selected_tag)
 
     return render(request, "cio_app/club_list.html", {
-        "clubs": clubs,
-        "query": query
+        "clubs": clubs.distinct(),
+        "query": query,
+        "tags": tags,
+        "selected_tag": selected_tag,
     })
 
 @login_required

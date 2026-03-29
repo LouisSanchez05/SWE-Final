@@ -9,6 +9,15 @@
 <p>Posted: {{ club.pub_date }}</p>
 <p>Description: {{ club.description }}</p>
 
+<p>
+    Tags:
+    {% for tag in club.tags.all %}
+        {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        No tags
+    {% endfor %}
+</p>
+
 {% if club.club_image %}
     <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;">
 {% endif %}

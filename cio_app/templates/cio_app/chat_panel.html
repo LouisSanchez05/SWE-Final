@@ -1,0 +1,23 @@
+<h3>{{ conversation.club.name }}</h3>
+
+<!-- Messages (this is where polling happens) -->
+<div
+    id="messages"
+    hx-get="{% url 'message_list' conversation.id %}"
+    hx-trigger="every 2s"
+    hx-swap="innerHTML">
+
+    {% include "cio_app/partials/messages.html" %}
+</div>
+
+<!-- Send message -->
+<form
+    hx-post="{% url 'send_message' conversation.id %}"
+    hx-target="#messages"
+    hx-swap="innerHTML"
+    hx-on="htmx:afterRequest: this.reset()">
+
+    {% csrf_token %}
+    <input type="text" name="content" placeholder="Type a message..." required>
+    <button type="submit">Send</button>
+</form>

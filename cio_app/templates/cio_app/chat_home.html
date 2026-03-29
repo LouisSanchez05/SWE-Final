@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Navigation Bar -->
+{% include "navbar.html" %}
+
+<div style="display: flex; height: 80vh;">
+
+    <!-- Sidebar -->
+    <div style="width: 30%; border-right: 1px solid #ccc; padding: 10px;">
+        <h3>
+            {% if context_type == "club" %}
+                Club Conversations
+            {% else %}
+                My Conversations
+            {% endif %}
+        </h3>
+
+        {% for convo in conversations %}
+            <div
+                hx-get="{% url 'load_chat' convo.id %}"
+                hx-target="#chat-panel"
+                hx-swap="innerHTML"
+                style="cursor: pointer; padding: 8px; border-bottom: 1px solid #eee;">
+
+                {% if context_type == "club" %}
+                    {{ convo.user.username }}   <!-- who messaged -->
+                {% else %}
+                    {{ convo.club.name }}       <!-- which club -->
+                {% endif %}
+                
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Chat panel -->
+    <div id="chat-panel" style="width: 70%; padding: 10px;">
+        <p>Select a conversation</p>
+    </div>
+
+</div>
+
+{% endblock %}

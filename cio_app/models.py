@@ -72,5 +72,18 @@ class ApplicationAnswer(models.Model):
     def __str__(self):
         return f"Answer by {self.application.applicant.username} for {self.question.question_text}"
 
+class Conversation(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    club = models.ForeignKey(Club, on_delete=models.CASCADE)
+
+    class Meta:
+        unique_together = ('user', 'club')
+
+class Message(models.Model):
+    conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE)
+    sender = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    content = models.TextField()
+    timestamp = models.DateTimeField(auto_now_add=True)
+
 # def __str__(self):
 #     return self.name

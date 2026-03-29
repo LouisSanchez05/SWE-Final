@@ -1,8 +1,8 @@
 from django.http import HttpResponse
-from django.db.models import Q
+from django.db.models import Q, Max
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
-from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer, Tag
+from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer, Tag, Message, Conversation
 from .forms import ClubForm, EditClubForm, EditProfileForm, ApplicationSettingsForm, ApplicationQuestionForm
 
 
@@ -228,3 +228,84 @@ def update_application_status(request, application_id, status):
 
     return redirect("view_club_applications", club_id=application.club.id)
 
+@login_required
+def chat_home(request, club_id=None):
+    if club_id:
+        # CLUB VIEW: show all conversations for this club
+        club = get_object_or_404(Club, pk=club_id)
+        # only allow club officers
+        if not Officers.objects.filter(club=club, user=request.user).exists():
+            raise PermissionError("You do not have permission to edit this club.")
+        conversations = Conversation.objects.filter(club=club) \
+            .annotate(last_msg=Max('message__timestamp')) \
+            .order_by('-last_msg') \
+            .select_related("user")
+        context_type = "club"
+    else:
+        # USER VIEW: show conversations the current user started
+        conversations = Conversation.objects.filter(user=request.user) \
+            .annotate(last_msg=Max('message__timestamp')) \
+            .order_by('-last_msg') \
+            .select_related("club")
+        context_type = "user"
+
+    return render(request, "cio_app/chat_home.html", {
+        "conversations": conversations,
+        "context_type": context_type,
+        "club_id": club_id,
+    })
+
+@login_required
+def load_chat(request, convo_id):
+    convo = Conversation.objects.get(id=convo_id)
+
+    messages = Message.objects.filter(
+        conversation=convo
+    ).order_by("timestamp")
+
+    return render(request, "cio_app/chat_panel.html", {
+        "conversation": convo,
+        "messages": messages
+    })
+
+@login_required
+def message_list(request, convo_id):
+    messages = Message.objects.filter(
+        conversation_id=convo_id
+    ).order_by("timestamp")
+
+    return render(request, "cio_app/partials/messages.html", {
+        "messages": messages
+    })
+
+@login_required
+def send_message(request, convo_id):
+    convo = Conversation.objects.get(id=convo_id)
+
+    if request.method == "POST":
+        Message.objects.create(
+            conversation=convo,
+            sender=request.user,
+            content=request.POST["content"]
+        )
+
+    messages = Message.objects.filter(
+        conversation=convo
+    ).order_by("timestamp")
+
+    return render(request, "cio_app/partials/messages.html", {
+        "messages": messages
+    })
+
+@login_required
+def start_conversation(request, club_id):
+    club = get_object_or_404(Club, pk=club_id)
+    if request.method == "POST":
+        content = request.POST.get("content", "").strip()
+        if content:
+            convo, created = Conversation.objects.get_or_create(
+                user=request.user,
+                club=club
+            )
+            Message.objects.create(conversation=convo, sender=request.user, content=content)
+    return redirect("chat_home")

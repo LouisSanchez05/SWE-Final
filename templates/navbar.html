@@ -5,6 +5,9 @@
         <a class="nav-link {% if request.path == '/profile/' %}text-muted{% endif %}" href="{% url 'profile' %}">My Profile</a>
       </li>
       <li class="nav-item">
+        <a class="nav-link {% if request.path == '/messages/' %}text-muted{% endif %}" href="{% url 'chat_home' %}">My Messages</a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link {% if request.path == '/clubs/' %}text-muted{% endif %}" href="{% url 'club_list' %}">View Clubs</a>
       </li>
       <li class="nav-item">

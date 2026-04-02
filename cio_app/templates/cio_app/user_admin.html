@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>User Roles</h1>
+<a href="{% url 'account_logout' %}">Log Out</a>
+
+<br/><br/><br/>
+
+<h4>Non-Admin Users</h4>
+
+<table cellpadding="10">
+    <tr>
+      <th>Email</th>
+      <th>Username</th>
+      <th>Role</th>
+      <th>Edit Role</th>
+    </tr>
+  
+    {% for user in users %}
+    {% if user.groups.first.name != "User Administrator"%}
+
+    <tr>
+      <td>{{user.email}}</td>
+      <td>{{user.username}}</td>
+  
+      <td>
+        {% for group in user.groups.all %}
+          {{ group.name }}
+        {% empty %}
+          Basic
+        {% endfor %}
+      </td>
+  
+      <td>
+        <form method="post">
+            {% csrf_token %}
+            {% with current_role=user.groups.first.name %}
+
+            <input type="hidden" name="user_id" value="{{ user.id }}">
+              <label>
+                <input type="radio" name="role" value="Basic"{% if current_role == "Basic" or not current_role %}checked {% endif %}>
+                Basic
+              </label>
+    
+              <label>
+                <input type="radio" name="role" value="Officer" {% if current_role == "Officer" %}checked {% endif %}>
+                Officer
+              </label>
+    
+            {% endwith %}
+    
+            <button type="submit">Update</button>
+          </form>
+      </td>
+    </tr>
+    {% endif %}
+    {% endfor %}
+  </table>
+
+<br/><br/>
+<h4>User Administrators</h3>
+
+<table cellpadding="10">
+    <tr>
+        <th>Email</th>
+        <th>Username</th>
+     </tr>
+    {% for user in users %}
+    {% if user.groups.first.name == "User Administrator"%} 
+    <tr>
+        <td>{{user.email}}</td>
+        <td>{{user.username}}</td>
+     </tr>
+    {% endif %}
+    {% endfor %}
+</table>
+
+{% endblock %}
+
+

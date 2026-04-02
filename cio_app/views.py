@@ -4,19 +4,33 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer, Tag, Message, Conversation
 from .forms import ClubForm, EditClubForm, EditProfileForm, ApplicationSettingsForm, ApplicationQuestionForm
-
+from django.contrib.auth.models import Group
 
 from django.contrib.auth.decorators import login_required
 
 # View Club List
 @login_required
 def club_list(request):
+
+    # User Admins are redirected back to user admin page
+    if request.user.groups.filter(name="User Administrator").exists():
+        return redirect("user_admin")
+    
     clubs = Club.objects.all()
     return render(request, "cio_app/club_list.html", {"clubs": clubs})
 
-# Create Club Page
+# Create Club Page - Officers Only 
 @login_required
 def create_club(request):
+
+    # User Admins are redirected back to user admin page
+    if request.user.groups.filter(name="User Administrator").exists():
+        return redirect("user_admin")
+
+    # Non-officers are redirected back to profile page
+    if not request.user.groups.filter(name="Officer").exists():
+        return redirect("profile")
+
     if request.method == "POST":
         # adding files for image storage
         form = ClubForm(request.POST, request.FILES)
@@ -36,13 +50,19 @@ def create_club(request):
 
     return render(request, "cio_app/create_club.html", {"form": form})
 
-# Edit Club Page
+# Edit Club Page - Officers Only
 @login_required
 def edit_club(request, club_id):
-    club = get_object_or_404(Club, id=club_id)
 
-    if not Officers.objects.filter(club=club, user=request.user).exists():
-        raise PermissionError("You do not have permission to edit this club.")
+    # User Admins are redirected back to user admin page
+    if request.user.groups.filter(name="User Administrator").exists():
+        return redirect("user_admin")
+    
+    # Non-officers are redirected back to profile page
+    if not request.user.groups.filter(name="Officer").exists():
+        return redirect("profile")
+    
+    club = get_object_or_404(Club, id=club_id)
 
     if request.method == "POST":
         form = EditClubForm(request.POST, request.FILES, instance=club)
@@ -57,6 +77,11 @@ def edit_club(request, club_id):
 # View One Club Page
 @login_required
 def view_club(request, club_id):
+
+    # User Admins are redirected back to user admin page
+    if request.user.groups.filter(name="User Administrator").exists():
+        return redirect("user_admin")
+    
     club = get_object_or_404(Club, id=club_id)
     is_officer = Officers.objects.filter(club=club, user=request.user).exists()
     has_applied = Application.objects.filter(club=club, applicant=request.user).exists()
@@ -70,17 +95,31 @@ def view_club(request, club_id):
 # User Profile Page
 @login_required
 def profile(request):
+
+    # User Admins are redirected back to user admin page
+    if request.user.groups.filter(name="User Administrator").exists():
+        return redirect("user_admin")
+    
     clubs = Club.objects.all()
     officer_roles = Officers.objects.filter(user=request.user) 
+
+    is_officer = request.user.groups.filter(name="Officer").exists()
+
     return render(request, "cio_app/profile.html", {
         "user": request.user,
         "clubs": clubs,
         "officer_roles": officer_roles,
+        "is_officer": is_officer
     })
 
 # Edit User Profile Page
 @login_required
 def edit_profile(request):
+
+    # User Admins are redirected back to user admin page
+    if request.user.groups.filter(name="User Administrator").exists():
+        return redirect("user_admin")
+    
     user = request.user # Always show the edit page associated with the requesting user
 
     if request.method == "POST":
@@ -93,9 +132,38 @@ def edit_profile(request):
 
     return render(request, "cio_app/edit_profile.html", {"form": form})
 
-# Render a test page
-def test(request):
-    return render(request, "test.html")
+# User Admin Page
+@login_required
+def user_admin(request):
+    
+    # All other users redirected to profile
+    if not request.user.groups.filter(name="User Administrator").exists():
+        return redirect("profile")
+
+    users = CustomUser.objects.all()
+
+    # Handle form to change user roles
+    if request.method == "POST":
+        user_id = request.POST.get("user_id")
+        new_role = request.POST.get("role")
+
+        user = CustomUser.objects.get(id=user_id)
+
+        # # Only allow Basic / Officer
+        # if new_role not in ["Basic", "Officer"]:
+        #     return HttpResponseForbidden("Invalid role.")
+
+        user.groups.clear()
+        group = Group.objects.get(name=new_role)
+        user.groups.add(group)
+
+        return redirect("user_admin")
+
+    return render(request, "cio_app/user_admin.html", {"users": users})
+
+# # Render a test page
+# def test(request):
+#     return render(request, "test.html")
 
 # View club list
 @login_required

@@ -1,2 +1,4 @@
 media/
 mediafiles/
+__pycache__/
+*.pyc

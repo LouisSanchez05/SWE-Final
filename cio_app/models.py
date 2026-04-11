@@ -85,5 +85,12 @@ class Message(models.Model):
     content = models.TextField()
     timestamp = models.DateTimeField(auto_now_add=True)
 
+class Bookmark(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='bookmarks')
+    club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name='bookmarks')
+
+    class Meta:
+        unique_together = ('user', 'club')
+
 # def __str__(self):
 #     return self.name

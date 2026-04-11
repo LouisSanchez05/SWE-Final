@@ -23,7 +23,22 @@
 
 {% if clubs %}
     {% for club in clubs %}
-        <h5><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h5>
+        <h5>
+            <form method="POST" action="{% url 'toggle_bookmark' club.id %}" style="display:inline;">
+                {% csrf_token %}
+                {% if club.id in bookmarked_club_ids %}
+                    <button type="submit" style="font-size: 18px; background: none; border: none; cursor: pointer; color: gold;">
+                        &#9733;
+                    </button>
+                {% else %}
+                    <button type="submit" style="font-size: 18px; background: none; border: none; cursor: pointer; color: lightgray">
+                        &#9734;
+                    </button>
+                {% endif %}
+            </form>
+            <a href="{% url 'view_club' club.id %}">{{ club.name }}</a>
+        </h5>
+
         <p>Posted: {{ club.pub_date }}</p>
         <p>
             Tags:
@@ -33,6 +48,8 @@
                 No tags
             {% endfor %}
         </p>
+
+        <hr>
     {% endfor %}
 {% else %}
     <p>No clubs are currently listed.</p>

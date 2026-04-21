@@ -1,10 +1,57 @@
+<!-- Styling generated with Copilot on 4-21-26. 
+    Prompt: "Reformat our club listing into a card view showing club images." -->
+<style>
+    .club-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .club-card {
+        background: #ffffff;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px lightgray;
+        overflow: hidden;
+        transition: transform 0.2s ease;
+    }
+
+    .club-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .club-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .club-card-body {
+        padding: 15px;
+    }
+
+    .club-card-body h3 {
+        margin: 0 0 10px 0;
+    }
+
+    .tag {
+        display: inline-block;
+        background: #e0f3ff;
+        padding: 3px 8px;
+        border-radius: 5px;
+        margin-right: 5px;
+        font-size: 12px;
+    }
+</style>
+
 {% extends "base.html" %}
 {% block content %}
 
 <!-- Navigation Bar -->
 {% include "navbar.html" %}
 
-<h1>All Clubs</h1>
+<h1>View Clubs</h1>
 
 <form method="GET" style="margin-bottom: 20px;">
     <input type="text" name="q" placeholder="Search clubs..." value="{{ query }}">
@@ -18,26 +65,42 @@
         {% endfor %}
     </select>
 
-    <button type="submit">Search</button>
+    <button type="submit" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
+        Search</button>
 </form>
 
 {% if clubs %}
-    {% for club in clubs %}
-        <h5><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h5>
-        <p>Posted: {{ club.pub_date }}</p>
-        <p>
-            Tags:
-            {% for tag in club.tags.all %}
-                {{ tag.name }}{% if not forloop.last %}, {% endif %}
-            {% empty %}
-                No tags
-            {% endfor %}
-        </p>
-    {% endfor %}
+    <div class="club-grid">
+        {% for club in clubs %}
+            <div class="club-card">
+                <a href="{% url 'view_club' club.id %}">
+                    {% if club.club_image %}
+                        <img src="{{ club.club_image.url }}" alt="{{ club.name }}">
+                    {% else %}
+                        <img src="" alt="No Image">
+                    {% endif %}
+                </a>
+    
+                <div class="club-card-body">
+                    <h3><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h3>
+                    <p style = "font-size: 16px; color: #555;">Posted: {{ club.pub_date }}</p>
+                    <p>
+                        {% for tag in club.tags.all %}
+                            <span class="tag">{{ tag.name }}</span>
+                        {% empty %}
+                            <span class="tag">No tags</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
 {% else %}
     <p>No clubs are currently listed.</p>
 {% endif %}
-
+<br/>
 <a href="{% url 'profile' %}">Back to Profile</a>
-
+<br/><br/>
 {% endblock %}
+
+

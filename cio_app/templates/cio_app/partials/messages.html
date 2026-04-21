@@ -1,6 +1,6 @@
 {% for message in messages %}
     <p>
-        <strong>{{ message.sender.username }}</strong>:
+        <strong>{{ message.sender.username | capfirst}}</strong>:
         {{ message.content }}
     </p>
 {% endfor %}

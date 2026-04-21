@@ -2,22 +2,47 @@ from django.http import HttpResponse
 from django.db.models import Q, Max
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
-from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer, Tag, Message, Conversation
+from .models import Club, Officers, CustomUser, Application, ApplicationQuestion, ApplicationAnswer, Tag, Message, Conversation, Bookmark
 from .forms import ClubForm, EditClubForm, EditProfileForm, ApplicationSettingsForm, ApplicationQuestionForm
 from django.contrib.auth.models import Group
 
 from django.contrib.auth.decorators import login_required
 
-# View Club List
+# View and sort clubs, prioritizing bookmarked ones
 @login_required
 def club_list(request):
-
-    # User Admins are redirected back to user admin page
     if request.user.groups.filter(name="User Administrator").exists():
         return redirect("user_admin")
-    
+
+    query = request.GET.get("q")
+    selected_tag = request.GET.get("tag")
+
     clubs = Club.objects.all()
-    return render(request, "cio_app/club_list.html", {"clubs": clubs})
+    tags = Tag.objects.all()
+
+    if query:
+        clubs = clubs.filter(name__icontains=query)
+
+    if selected_tag:
+        clubs = clubs.filter(tags__id=selected_tag)
+
+    clubs = clubs.distinct()
+
+    bookmarked_club_ids = set(
+        Bookmark.objects.filter(user=request.user).values_list('club_id', flat=True)
+    )
+
+    bookmarked = [c for c in clubs if c.id in bookmarked_club_ids]
+    not_bookmarked = [c for c in clubs if c.id not in bookmarked_club_ids]
+    clubs_sorted = bookmarked + not_bookmarked
+
+    return render(request, "cio_app/club_list.html", {
+        "clubs": clubs_sorted,
+        "query": query,
+        "tags": tags,
+        "selected_tag": selected_tag,
+        "bookmarked_club_ids": bookmarked_club_ids,
+    })
 
 # Create Club Page - Officers Only 
 @login_required
@@ -164,30 +189,6 @@ def user_admin(request):
 # # Render a test page
 # def test(request):
 #     return render(request, "test.html")
-
-# View club list
-@login_required
-def club_list(request):
-    query = request.GET.get("q")
-    selected_tag = request.GET.get("tag")
-    
-    clubs = Club.objects.all()
-    tags = Tag.objects.all()
-    
-    if query:
-        clubs = clubs.filter(
-            Q(name__icontains=query) | Q(description__icontains=query)
-        )
-
-    if selected_tag:
-        clubs = clubs.filter(tags__id=selected_tag)
-
-    return render(request, "cio_app/club_list.html", {
-        "clubs": clubs.distinct(),
-        "query": query,
-        "tags": tags,
-        "selected_tag": selected_tag,
-    })
 
 @login_required
 def apply_to_club(request, club_id):
@@ -377,3 +378,17 @@ def start_conversation(request, club_id):
             )
             Message.objects.create(conversation=convo, sender=request.user, content=content)
     return redirect("chat_home")
+
+# Toggle bookmark for a club (add if not bookmarked, remove if already bookmarked)
+@login_required
+def toggle_bookmark(request, club_id):
+    club = get_object_or_404(Club, id=club_id)
+
+    bookmark = Bookmark.objects.filter(user=request.user, club=club)
+
+    if bookmark.exists():
+        bookmark.delete()
+    else:
+        Bookmark.objects.create(user=request.user, club=club)
+
+    return redirect("club_list")

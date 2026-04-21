@@ -82,6 +82,20 @@
                 </a>
     
                 <div class="club-card-body">
+                  <!-- Bookmark star -->
+                    <form method="POST" action="{% url 'toggle_bookmark' club.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        {% if club.id in bookmarked_club_ids %}
+                            <button type="submit" style="font-size: 18px; background: none; border: none; cursor: pointer; color: gold;">
+                                &#9733;
+                            </button>
+                        {% else %}
+                            <button type="submit" style="font-size: 18px; background: none; border: none; cursor: pointer; color: lightgray">
+                                &#9734;
+                            </button>
+                        {% endif %}
+                    </form>
+                  
                     <h3><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h3>
                     <p style = "font-size: 16px; color: #555;">Posted: {{ club.pub_date }}</p>
                     <p>
@@ -95,6 +109,7 @@
             </div>
         {% endfor %}
     </div>
+
 {% else %}
     <p>No clubs are currently listed.</p>
 {% endif %}

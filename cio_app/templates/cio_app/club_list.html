@@ -54,8 +54,7 @@
 <h1>View Clubs</h1>
 
 <form method="GET" style="margin-bottom: 20px;">
-    <input type="text" name="q" placeholder="Search clubs..." value="{{ query }}">
-    
+    <input type="text" name="q" placeholder="Search clubs..." value="{{ query|default_if_none:'' }}">    
     <select name="tag">
         <option value="">All Tags</option>
         {% for tag in tags %}

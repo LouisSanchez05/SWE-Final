@@ -127,6 +127,8 @@ def profile(request):
     
     clubs = Club.objects.all()
     officer_roles = Officers.objects.filter(user=request.user) 
+    bookmarks = Bookmark.objects.filter(user=request.user).select_related('club')
+    applications = Application.objects.filter(applicant=request.user).select_related('club')
 
     is_officer = request.user.groups.filter(name="Officer").exists()
 
@@ -134,7 +136,9 @@ def profile(request):
         "user": request.user,
         "clubs": clubs,
         "officer_roles": officer_roles,
-        "is_officer": is_officer
+        "is_officer": is_officer,
+        "bookmarks": bookmarks,
+        "applications": applications
     })
 
 # Edit User Profile Page

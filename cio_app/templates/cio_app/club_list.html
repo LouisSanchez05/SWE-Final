@@ -97,7 +97,7 @@
                     </form>
                   
                     <h3><a href="{% url 'view_club' club.id %}">{{ club.name }}</a></h3>
-                    <p style = "font-size: 16px; color: #555;">Posted: {{ club.pub_date }}</p>
+                    <p style = "font-size: 16px; color: #555;">Posted: {{ club.pub_date|date:"M d, Y" }}</p>
                     <p>
                         {% for tag in club.tags.all %}
                             <span class="tag">{{ tag.name }}</span>

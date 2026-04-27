@@ -20,6 +20,7 @@ class Tag(models.Model):
 class Club(models.Model):
     name = models.CharField(max_length=200)
     pub_date = models.DateTimeField("date published", auto_now_add=True)
+    last_updated = models.DateTimeField(auto_now=True)
     description = models.TextField(max_length=1000)
     club_image = models.ImageField(upload_to="club_images/", blank=True, null=True)
     #added for apps

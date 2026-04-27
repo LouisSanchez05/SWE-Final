@@ -22,6 +22,12 @@
                 <p>No responses submitted.</p>
             {% endfor %}
 
+            <form method="POST" action="{% url 'start_conversation_applicant' club.id user.id %}">
+                {% csrf_token %}
+                <textarea name="content" placeholder="Start a new conversation..."></textarea>
+                <button type="submit">Send</button>
+            </form>
+
             <p>
                 <a href="{% url 'update_application_status' application.id 'approved' %}">Approve</a> |
                 <a href="{% url 'update_application_status' application.id 'rejected' %}">Reject</a> |

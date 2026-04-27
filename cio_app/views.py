@@ -383,6 +383,21 @@ def start_conversation(request, club_id):
             Message.objects.create(conversation=convo, sender=request.user, content=content)
     return redirect("chat_home")
 
+@login_required
+def start_conversation_applicant(request, club_id, user_id):
+    club = get_object_or_404(Club, pk=club_id)
+    user = get_object_or_404(CustomUser, pk=user_id)
+
+    if request.method == "POST":
+        content = request.POST.get("content", "").strip()
+        if content:
+            convo, created = Conversation.objects.get_or_create(
+                user=user,
+                club=club,
+            )
+            Message.objects.create(conversation=convo, sender=request.user, content=content)
+    return redirect("club_chat_home", club_id=club.id)
+
 # Toggle bookmark for a club (add if not bookmarked, remove if already bookmarked)
 @login_required
 def toggle_bookmark(request, club_id):

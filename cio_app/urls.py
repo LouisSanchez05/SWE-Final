@@ -21,5 +21,6 @@ urlpatterns = [
     path("chat/<int:convo_id>/", views.load_chat, name="load_chat"),
     path("messages/<int:convo_id>/", views.message_list, name="message_list"),
     path("send/<int:convo_id>/", views.send_message, name="send_message"),
-    path("club/<int:club_id>/start_conversation/", views.start_conversation, name="start_conversation"),
+    path("club/start_conversation/<int:club_id>/", views.start_conversation, name="start_conversation"),
+    path("club/start_conversation/<int:club_id>/<int:user_id>/", views.start_conversation_applicant, name="start_conversation_applicant"),
 ]

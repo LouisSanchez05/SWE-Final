@@ -64,39 +64,28 @@
 
 <h1>My Profile</h1>
 
-
+<!-- User Profile Section -->
 <div style="background-color: white; max-width: 350px; margin: 20px 0px; padding: 30px; border-radius:5px; box-shadow: 0 4px 12px lightgray;">
 
-{% if user.user_image %}    
-    <img src="{{ user.user_image.url }}" alt="User Profile Image" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin: 0px 0px 10px 0px;">
-{% else %}
-    <div style="width: 120px; height: 120px; border-radius: 50%; margin: 0px 0px 10px 0px; background-color: #e8e7e7; display: flex; align-items: center; 
-    justify-content: center; font-size: 40px;">?</div>
-{% endif %}
+    {% if user.user_image %}    
+        <img src="{{ user.user_image.url }}" alt="User Profile Image" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin: 0px 0px 10px 0px;">
+    {% else %}
+        <div style="width: 120px; height: 120px; border-radius: 50%; margin: 0px 0px 10px 0px; background-color: #e8e7e7; display: flex; align-items: center; 
+        justify-content: center; font-size: 40px;">?</div>
+    {% endif %}
 
-<h1> {{ user.username|capfirst }}</h1>
+    <h1> {{ user.username|capfirst }}</h1>
 
-<p>Email: {{ user.email }}</p>
-{% if is_officer %} User Type: Club Officer {% else %} User Type: Student {% endif %}
-<br/><br/>
+    <p>Email: {{ user.email }}</p>
+    {% if is_officer %} User Type: Club Officer {% else %} User Type: Student {% endif %}
+    <br/><br/>
 
-{% if user.user_image %}    
-    <a href="{% url 'edit_profile' %}">Edit Profile Picture</a>
-{% else %}
-    <a href="{% url 'edit_profile' %}">Add Profile Picture</a>
-{% endif %}
+    {% if user.user_image %}    
+        <a href="{% url 'edit_profile' %}">Edit Profile Picture</a>
+    {% else %}
+        <a href="{% url 'edit_profile' %}">Add Profile Picture</a>
+    {% endif %}
 </div>
-
-
-
-
-<!-- {% if user.first_name %}
-{% if user.last_name %}
-<p>First name: {{ user.first_name|capfirst}} </p>
-<p>Last name: {{ user.last_name }}</p>
-{% endif %}
-{% endif %} -->
-
 
 <a href="{% url 'account_logout' %}" 
    style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px; text-decoration: none;">
@@ -104,6 +93,7 @@
     
 <br/><br/><br/>
 
+<!-- Officer Club List Section -->
 {% if is_officer %}
 
     <h2> My Officer Roles   </h2>
@@ -180,6 +170,7 @@
     <br/><br/><br/>
 {% endif %}
 
+<!-- Bookmarked Clubs Section -->
 <h2>My Bookmarked Clubs</h2>
 
 {% if bookmarks %}
@@ -234,6 +225,8 @@
     <p>You have no bookmarked clubs.</p>
 {% endif %}
 <br/><br/>
+
+<!-- Applications Section -->
 <h2>My Applications</h2>
 
 {% if applications %}

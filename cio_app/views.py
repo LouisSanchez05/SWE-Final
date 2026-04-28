@@ -174,7 +174,7 @@ def edit_profile(request):
 
     return render(request, "cio_app/edit_profile.html", {"form": form})
 
-# User Admin Page
+# User Administrator Page
 @login_required
 def user_admin(request):
     
@@ -203,6 +203,7 @@ def user_admin(request):
 
     return render(request, "cio_app/user_admin.html", {"users": users})
 
+# Apply to Club Page
 @login_required
 def apply_to_club(request, club_id):
     club = get_object_or_404(Club, id=club_id)
@@ -248,7 +249,7 @@ def apply_to_club(request, club_id):
         "questions": questions,
     })
 
-
+# Manage Application Settings for Club (Officer Only)
 @login_required
 def manage_application_settings(request, club_id):
     club = get_object_or_404(Club, id=club_id)
@@ -283,7 +284,7 @@ def manage_application_settings(request, club_id):
         "questions": questions,
     })
 
-
+# View Submitted Applications for Club (Officer Only)
 @login_required
 def view_club_applications(request, club_id):
     club = get_object_or_404(Club, id=club_id)
@@ -298,7 +299,7 @@ def view_club_applications(request, club_id):
         "applications": applications,
     })
 
-
+# Change Status of Application (Officer Only)
 @login_required
 def update_application_status(request, application_id, status):
     application = get_object_or_404(Application, id=application_id)
@@ -314,6 +315,7 @@ def update_application_status(request, application_id, status):
 
     return redirect("view_club_applications", club_id=application.club.id)
 
+# Messages Home Page
 @login_required
 def chat_home(request, club_id=None):
     if club_id:
@@ -341,6 +343,7 @@ def chat_home(request, club_id=None):
         "club_id": club_id,
     })
 
+# Load Message
 @login_required
 def load_chat(request, convo_id):
     convo = Conversation.objects.get(id=convo_id)
@@ -354,6 +357,7 @@ def load_chat(request, convo_id):
         "messages": messages
     })
 
+# Load List of Messages
 @login_required
 def message_list(request, convo_id):
     messages = Message.objects.filter(
@@ -364,6 +368,7 @@ def message_list(request, convo_id):
         "messages": messages
     })
 
+# Send a Message
 @login_required
 def send_message(request, convo_id):
     convo = Conversation.objects.get(id=convo_id)
@@ -383,6 +388,7 @@ def send_message(request, convo_id):
         "messages": messages
     })
 
+# Begin a Conversation (from Club page)
 @login_required
 def start_conversation(request, club_id):
     club = get_object_or_404(Club, pk=club_id)
@@ -396,6 +402,7 @@ def start_conversation(request, club_id):
             Message.objects.create(conversation=convo, sender=request.user, content=content)
     return redirect("chat_home")
 
+# Begin a Conversation (from Application page)
 @login_required
 def start_conversation_applicant(request, club_id, user_id):
     club = get_object_or_404(Club, pk=club_id)

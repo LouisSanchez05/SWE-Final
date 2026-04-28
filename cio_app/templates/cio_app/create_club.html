@@ -10,9 +10,10 @@
 <form method="POST" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Create Club</button>
+    <button type="submit" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
+        Create Club</button>
 </form>
-
-<a href="{% url 'profile' %}">Back to Profile</a>
+<br/>
+<a href="{% url 'profile' %}">← Back to Profile</a>
 
 {% endblock %}

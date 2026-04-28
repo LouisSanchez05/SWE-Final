@@ -9,7 +9,8 @@
 <form method="post">
     {% csrf_token %}
     {{ settings_form.as_p }}
-    <button type="submit" name="save_settings">Save Settings</button>
+    <button type="submit" name="save_settings" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
+        Save Settings</button>
 </form>
 
 <hr>
@@ -18,7 +19,8 @@
 <form method="post">
     {% csrf_token %}
     {{ question_form.as_p }}
-    <button type="submit" name="add_question">Add Question</button>
+    <button type="submit" name="add_question" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
+        Add Question</button>
 </form>
 
 <hr>
@@ -40,6 +42,6 @@
 {% endif %}
 
 <br>
-<a href="{% url 'view_club' club.id %}">Back to Club Page</a>
+<a href="{% url 'view_club' club.id %}">← Back to Club Page</a>
 
 {% endblock %}

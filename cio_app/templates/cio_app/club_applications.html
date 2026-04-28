@@ -39,7 +39,14 @@
     <p>No applications have been submitted yet.</p>
 {% endif %}
 
-<br>
-<a href="{% url 'view_club' club.id %}">Back to Club Page</a>
+<a href="{% url 'manage_application_settings' club.id %}" 
+    style="display: inline-block;margin-top: 10px;color: white;
+        background-color: #15569b;padding: 6px 12px;
+        border-radius: 5px;text-decoration: none;font-size: 14px;">
+    Manage Applications
+</a>
+
+<br/><br/>
+<a href="{% url 'view_club' club.id %}">← Back to Club Page</a>
 
 {% endblock %}

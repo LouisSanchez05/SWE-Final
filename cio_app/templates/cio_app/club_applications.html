@@ -8,9 +8,9 @@
 {% if applications %}
     {% for application in applications %}
         <div style="border:1px solid #ccc; padding:15px; margin-bottom:20px;">
-            <p><strong>Applicant:</strong> {{ application.applicant.username }}</p>
+            <p><strong>Applicant:</strong> {{ application.applicant.username | capfirst}}</p>
             <p><strong>Status:</strong> {{ application.status }}</p>
-            <p><strong>Submitted:</strong> {{ application.submitted_at }}</p>
+            <p><strong>Submitted:</strong> {{ application.submitted_at:"M d, Y" }}</p>
 
             <h3>Responses</h3>
             {% for answer in application.answers.all %}
@@ -24,8 +24,9 @@
 
             <form method="POST" action="{% url 'start_conversation_applicant' club.id user.id %}">
                 {% csrf_token %}
-                <textarea name="content" placeholder="Start a new conversation..."></textarea>
-                <button type="submit">Send</button>
+                <textarea name="content" placeholder="Start a new conversation..."></textarea><br/>
+                <button type="submit" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
+                    Send</button>
             </form>
 
             <p>

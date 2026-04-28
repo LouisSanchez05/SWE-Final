@@ -42,8 +42,8 @@
                 {{ club.name }}
             </h1>
 
-            <p><strong>Posted:</strong> {{ club.pub_date }}</p>
-            <p><strong>Last Edited:</strong> {{ club.last_updated|date:"F j, Y, g:i a" }}</p>
+            <p><strong>Posted:</strong> {{ club.pub_date|date:"M d, Y" }}</p>
+            <p><strong>Last Edited:</strong> {{ club.last_updated|date:"M d, Y"}}</p>
 
             <div style="margin-top: 15px;">
                 {% for tag in club.tags.all %}

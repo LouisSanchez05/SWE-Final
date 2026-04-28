@@ -203,10 +203,6 @@ def user_admin(request):
 
     return render(request, "cio_app/user_admin.html", {"users": users})
 
-# # Render a test page
-# def test(request):
-#     return render(request, "test.html")
-
 @login_required
 def apply_to_club(request, club_id):
     club = get_object_or_404(Club, id=club_id)

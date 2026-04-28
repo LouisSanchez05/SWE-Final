@@ -4,42 +4,92 @@
 <!-- Navigation Bar -->
 {% include "navbar.html" %}
 
-<h1>{{ club.name }}</h1>
+<!-- Styling generated with Copilot on 4-27-26. 
+    Prompt: "Reformat this club info page into a nicer card-like format." -->
+<div style="max-width: 900px;margin: 40px auto;background: white;padding: 40px;
+    border-radius: 16px;box-shadow: 0 6px 18px rgba(0,0,0,0.12);">
 
-<p>Posted: {{ club.pub_date }}</p>
-<p>Last Edited: {{ club.last_updated|date:"F j, Y, g:i a" }}</p>
-<p>Description: {{ club.description }}</p>
+    <!-- Club Header -->
+    <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center;">
 
-<p>
-    Tags:
-    {% for tag in club.tags.all %}
-        {{ tag.name }}{% if not forloop.last %}, {% endif %}
-    {% empty %}
-        No tags
-    {% endfor %}
-</p>
+        {% if club.club_image %}
+            <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="
+                width: 280px;
+                height: 280px;
+                object-fit: cover;
+                border-radius: 12px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            ">
+        {% else %}
+            <div style="
+                width: 280px;
+                height: 280px;
+                background-color: #E57200;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 100px;
+                font-weight: bold;
+                color: white;
+                border-radius: 12px;
+            ">
+                {{ club.name|first|upper }}
+            </div>
+        {% endif %}
 
-{% if club.club_image %}
-    <img src="{{ club.club_image.url }}" alt="Club Profile Image" style="max-width:300px; height:auto;">
-{% endif %}
+        <div style="flex: 1; min-width: 250px;">
+            <h1 style="font-size: 45px;margin-bottom: 10px;">
+                {{ club.name }}
+            </h1>
 
-<br><br>
+            <p><strong>Posted:</strong> {{ club.pub_date }}</p>
+            <p><strong>Last Edited:</strong> {{ club.last_updated|date:"F j, Y, g:i a" }}</p>
 
+            <div style="margin-top: 15px;">
+                {% for tag in club.tags.all %}
+                    <span style="
+                        display: inline-block;
+                        background: #e0f3ff;
+                        color: #15569b;
+                        padding: 5px 10px;
+                        border-radius: 6px;
+                        font-size: 14px;
+                        margin: 4px 4px 0 0;
+                    ">
+                        {{ tag.name }}
+                    </span>
+                {% empty %}
+                    <span>No tags</span>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Description -->
+    <div style="margin-top: 35px;">
+        <h2 style="margin-bottom: 10px;">Description</h2>
+        <p>{{ club.description }}</p>
+    </div>
+
+
+    <br>
 {% if is_officer %}
-    <a href="{% url 'edit_club' club.id %}">Edit Club</a>
+    <a href="{% url 'edit_club' club.id %}" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px; text-decoration: none;">
+        Edit Club</a>
+    <a href="{% url 'club_chat_home' club.id %}" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px; text-decoration: none;">
+        View Club Messages</a>
+    <a href="{% url 'view_club_applications' club.id %}" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px; text-decoration: none;">
+        View Submitted Applications</a>
     <br><br>
-    <a href="{% url 'manage_application_settings' club.id %}">Manage Applications</a>
-    <br><br>
-    <a href="{% url 'view_club_applications' club.id %}">View Submitted Applications</a>
-    <br><br>
-    <a href="{% url 'club_chat_home' club.id %}">View Club Messages</a>
-    <br><br>
+   
 {% else %}
     {% if club.applications_enabled %}
         {% if has_applied %}
             <p>You have already applied to this club.</p>
         {% else %}
-            <a href="{% url 'apply_to_club' club.id %}">Apply to Club</a>
+            <a href="{% url 'apply_to_club' club.id %} " style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px; text-decoration: none;">
+                Apply to Club</a>
             <br><br>
         {% endif %}
     {% else %}
@@ -48,11 +98,14 @@
 
     <form method="POST" action="{% url 'start_conversation' club.id %}">
         {% csrf_token %}
-        <textarea name="content" placeholder="Start a new conversation..."></textarea>
-        <button type="submit">Send</button>
+        <textarea name="content" placeholder="Message a Club Officer..."></textarea>
+        <br/>
+        <button type="submit" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px; text-decoration: none;">Send</button>
     </form>
+    <br/>
 {% endif %}
 
-<a href="{% url 'club_list' %}">Back to Club List</a>
+
+<a href="{% url 'club_list' %}">← Back to Club List</a>
 
 {% endblock %}

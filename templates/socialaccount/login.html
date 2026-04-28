@@ -11,14 +11,16 @@
 <body>
     <!-- Navigation Bar -->
     {% include "navbar.html" %}
-    <h3>Login</h3>
-
-    <form method="post" action="{% provider_login_url 'google' %}">
-        {% csrf_token %}
-        <button type="submit" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
-            Sign in with Google
-        </button>
-    </form>
+    <div style="padding: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <h1>Find UVA Clubs For Your Interests</h1>
+        <br/>
+        <form method="post" action="{% provider_login_url 'google' %}">
+            {% csrf_token %}
+            <button type="submit" style="color: white; background-color: #15569b; padding: 6px 12px; border:none; border-radius:3px;">
+                Login with Google
+            </button>
+        </form>
+    </div>
 </body>
 </html>
 

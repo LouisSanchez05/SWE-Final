@@ -69,7 +69,13 @@ def create_club(request):
             officer_position = form.cleaned_data['officer_position']
             Officers.objects.create(club=club, user=request.user, position=officer_position)
 
-            return redirect("club_list")
+            is_officer = Officers.objects.filter(club=club, user=request.user).exists()
+            has_applied = Application.objects.filter(club=club, applicant=request.user).exists()
+            return render(request, "cio_app/view_club.html", {
+                "club": club,
+                "is_officer": is_officer,
+                "has_applied": has_applied,
+            })
     else:
         form = ClubForm() #changed to ClubForm
 
@@ -93,7 +99,14 @@ def edit_club(request, club_id):
         form = EditClubForm(request.POST, request.FILES, instance=club)
         if form.is_valid():
             form.save()
-            return redirect("club_list")
+
+            is_officer = Officers.objects.filter(club=club, user=request.user).exists()
+            has_applied = Application.objects.filter(club=club, applicant=request.user).exists()
+            return render(request, "cio_app/view_club.html", {
+                "club": club,
+                "is_officer": is_officer,
+                "has_applied": has_applied,
+            })
     else:
         form = EditClubForm(instance=club)
 
@@ -220,8 +233,12 @@ def apply_to_club(request, club_id):
 
             if question.required and not answer_text:
                 application.delete()
-                return HttpResponse(f"Question '{question.question_text}' is required.")
-
+                # return HttpResponse(f"Question '{question.question_text}' is required.")
+                return render(request, "cio_app/apply_to_club.html", {
+                    "club": club,
+                    "questions": questions,
+                    "error": f"Question '{question.question_text}' is required."
+                })
             ApplicationAnswer.objects.create(
                 application=application,
                 question=question,

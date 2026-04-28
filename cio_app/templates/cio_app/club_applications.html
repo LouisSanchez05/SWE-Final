@@ -10,8 +10,7 @@
         <div style="border:1px solid #ccc; padding:15px; margin-bottom:20px;">
             <p><strong>Applicant:</strong> {{ application.applicant.username | capfirst}}</p>
             <p><strong>Status:</strong> {{ application.status }}</p>
-            <p><strong>Submitted:</strong> {{ application.submitted_at:"M d, Y" }}</p>
-
+            <p><strong>Submitted:</strong> {{ application.submitted_at|date:"M d, Y" }}</p>
             <h3>Responses</h3>
             {% for answer in application.answers.all %}
                 <div style="margin-bottom: 10px;">
